@@ -129,3 +129,7 @@ test('susunCsvResep menghasilkan baris CSV dengan kutipan aman', () => {
   assert.match(baris[1], /"ZMB-V60-A75-MED"/);
   assert.match(baris[1], /"V60 Sore ""Manis"""/);
 });
+
+test('tentukanStatusStok menangani batas tepat satu unit tersisa sebagai Menipis', () => {
+  assert.equal(tentukanStatusStok(1, 500), 'Menipis');
+});
