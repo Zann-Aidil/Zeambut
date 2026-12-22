@@ -133,3 +133,9 @@ test('susunCsvResep menghasilkan baris CSV dengan kutipan aman', () => {
 test('tentukanStatusStok menangani batas tepat satu unit tersisa sebagai Menipis', () => {
   assert.equal(tentukanStatusStok(1, 500), 'Menipis');
 });
+
+test('susunCsvResep mengembalikan header saja ketika daftar resep masih kosong', () => {
+  const csv = susunCsvResep([]);
+  assert.equal(csv.split('\n').length, 1);
+  assert.match(csv, /^"Kode Racikan","Nama Resep"/);
+});
